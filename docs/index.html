@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Loreleaf: every subject deserves its own book</title>
+<meta name="description" content="An agent skill that turns a repo, topic or PDF into an illustrated course with its own story and look."><link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:T;src:url(title.woff2)}@font-face{font-family:B;src:url(body.woff2);font-weight:200 800}
+:root{--night:#1f2a44;--page:#f3f4ee;--gold:#e8b23a;--soft:#c4cade}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--page);font:19px/1.6 B,Verdana,sans-serif}a{color:var(--gold)}:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+main{max-width:1060px;margin:auto;padding:clamp(2rem,6vw,4.5rem) 1.25rem 5rem}header{display:flex;gap:.8rem;align-items:center;font:1.35rem T,serif}header img{width:2.6rem}
+h1{font:400 clamp(2.5rem,7vw,4.6rem)/1.05 T,serif;margin:2.2rem 0 1rem;max-width:12ch;text-wrap:balance}h2{font:400 1.7rem/1.2 T,serif;margin:0 0 .4rem}p{max-width:58ch;margin:.6rem 0}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,4vw,3rem);margin:3rem 0 0;border-bottom:14px solid #11182b;align-items:end}.shelf img{display:block;width:100%;height:auto;border-radius:3px 9px 9px 3px;box-shadow:-9px 0 0 #0d1322}.shelf a{display:block}@media(prefers-reduced-motion:no-preference){.shelf img{transition:transform .18s}.shelf a:hover img{transform:translateY(-10px)}}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,4vw,3rem);margin:1.6rem 0 3.5rem}.notes p{color:var(--soft)}pre{background:#11182b;padding:1.1rem 1.3rem;border-radius:8px;overflow-x:auto;font:.95rem/1.7 ui-monospace,Menlo,Consolas,monospace}
+@media(max-width:640px){.notes{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><img src="icon.svg" alt=""><span>Loreleaf</span></header>
+<h1>Every subject deserves its own book</h1>
+<p>Tell your coding agent "teach me this repo" or "teach me Docker". Loreleaf writes a course for you, with its own story and pictures, and then quizzes you until it sticks.</p>
+<div class="shelf"><a href="docker/"><img src="docker/cover.png" width="700" height="990" alt="Docker course cover: a container ship, one numbered container per lesson"></a><a href="mitt/"><img src="mitt/cover.png" width="700" height="990" alt="mitt course cover: an old telephone switchboard, one socket per lesson"></a></div>
+<div class="notes"><div><h2>Docker</h2><p>A tool, taught from its docs and from commands that were really run. One lesson so far.</p><p><a href="docker/">Open the course</a>, <a href="docker/Docker-guide.pdf">the PDF</a> or <a href="docker/Docker-cheatsheet.pdf">the cheat sheet</a></p></div><div><h2>mitt</h2><p>A famous 123-line library, taught from its real code and a real bug in its history. Two lessons and a case study.</p><p><a href="mitt/">Open the course</a>, <a href="mitt/mitt-guide.pdf">the PDF</a> or <a href="mitt/mitt-cheatsheet.pdf">the cheat sheet</a></p></div></div>
+<h2>Get it for Claude Code</h2>
+<pre>/plugin marketplace add yasharth-0910/loreleaf
+/plugin install loreleaf@loreleaf</pre>
+<p>Other agents and everything else: <a href="https://github.com/yasharth-0910/loreleaf">github.com/yasharth-0910/loreleaf</a></p>
+</main></body></html>

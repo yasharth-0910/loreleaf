@@ -1,0 +1,133 @@
+{
+ "motif": "an old telephone switchboard",
+ "why": "Handlers really are plugged into named lines, and one call reaches everyone on that line.",
+ "story": "Before phones could dial, a person sat at a wall of sockets and connected every call by hand. Callers only had to know a name. This library does the same job in 123 lines: it knows who is plugged in where, and passes each call on. You start as a caller and finish as the operator.",
+ "legend": "Every lesson is a line on the panel. A cord goes in when the lesson is written. Its lamp lights up when you still remember the lesson days later.",
+ "title_font": "special-elite",
+ "words": {
+  "contents": "The exchange",
+  "recap": "Note for the next shift: what to keep",
+  "next": "Next line",
+  "glossary": "Every word",
+  "howto": "Your first day at the panel"
+ },
+ "page": {
+  "edge": "top",
+  "size": "12mm",
+  "margin": "23mm 18mm 18mm",
+  "paper": "#fbfcfa",
+  "text": "#4d5a53"
+ },
+ "colors": {
+  "light": {
+   "paper": "#f2f6f1",
+   "card": "#ffffff",
+   "ink": "#1d1a16",
+   "soft": "#55605a",
+   "line": "#cfdad1",
+   "accent": "#14604d",
+   "code": "#e6ede5",
+   "hl": "#ffe08a",
+   "on": "#ffffff",
+   "guess": "#7a5200",
+   "guess-t": "#fdeebf",
+   "pic": "#2a5d86",
+   "pic-t": "#e0edf5",
+   "step": "#6d3f86",
+   "step-t": "#f1e6f6",
+   "do": "#14604d",
+   "do-t": "#d9efe6",
+   "warn": "#a8322a",
+   "warn-t": "#fce3de",
+   "say": "#0f6470",
+   "say-t": "#d8eef1",
+   "ask": "#4b4a93",
+   "ask-t": "#e8e8f7",
+   "deep": "#5f4636",
+   "deep-t": "#efe5dc",
+   "good": "#14604d",
+   "good-soft": "#d9efe6",
+   "bad": "#a8322a",
+   "bad-soft": "#fce3de",
+   "k1": "#8a2f6a",
+   "k2": "#14604d",
+   "k3": "#8f4a00",
+   "k4": "#636e67",
+   "k5": "#2a5d86"
+  },
+  "dark": {
+   "paper": "#111a17",
+   "card": "#1a2622",
+   "ink": "#eaf1ec",
+   "soft": "#a5b5ac",
+   "line": "#2f423a",
+   "accent": "#7ed0b2",
+   "code": "#16211d",
+   "hl": "#57480f",
+   "on": "#111a17",
+   "guess": "#f0c75e",
+   "guess-t": "#38300f",
+   "pic": "#94c8ec",
+   "pic-t": "#17303f",
+   "step": "#d5aeea",
+   "step-t": "#37264a",
+   "do": "#7ed0b2",
+   "do-t": "#143a2e",
+   "warn": "#f5a196",
+   "warn-t": "#47241f",
+   "say": "#7fd0db",
+   "say-t": "#12363c",
+   "ask": "#b9b9f5",
+   "ask-t": "#2a2a4e",
+   "deep": "#d6bca6",
+   "deep-t": "#372a20",
+   "good": "#7ed0b2",
+   "good-soft": "#143a2e",
+   "bad": "#f5a196",
+   "bad-soft": "#47241f",
+   "k1": "#eb9ccb",
+   "k2": "#7ed0b2",
+   "k3": "#f0b36c",
+   "k4": "#95a69d",
+   "k5": "#94c8ec"
+  }
+ },
+ "phases": [
+  {
+   "name": "The caller",
+   "line": "You learn the names and make your first calls.",
+   "light": [
+    "#14604d",
+    "#d9efe6"
+   ],
+   "dark": [
+    "#7ed0b2",
+    "#143a2e"
+   ]
+  },
+  {
+   "name": "The panel",
+   "line": "You open the back and follow the wires.",
+   "light": [
+    "#6a3d27",
+    "#f3e6dc"
+   ],
+   "dark": [
+    "#e0b08e",
+    "#3b2718"
+   ]
+  },
+  {
+   "name": "The operator",
+   "line": "Now you run the exchange yourself.",
+   "light": [
+    "#8f2f28",
+    "#fae2de"
+   ],
+   "dark": [
+    "#f2a59c",
+    "#432220"
+   ]
+  }
+ ]
+}

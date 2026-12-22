@@ -1,0 +1,135 @@
+{
+ "motif": "a harbour, a crane and a container ship",
+ "why": "An image really is a stack of sealed containers, and a docker is someone who loads ships.",
+ "story": "Before 1956, ships were loaded by hand: sacks, barrels, crates, each a different shape. Then came the steel box in standard sizes, and any ship, crane or lorry could carry anything. Docker did the same for software. This course loads a ship, box by box.",
+ "legend": "Every lesson is a container. An outline is still on order. A painted one is on board and ready to open. When you still remember a lesson days later, its number plate turns gold.",
+ "title_font": "saira-stencil-one",
+ "words": {
+  "contents": "Cargo list",
+  "recap": "Stow this",
+  "next": "Next container",
+  "glossary": "Harbour talk: every word",
+  "howto": "Before you cast off",
+  "answers": "Answers"
+ },
+ "page": {
+  "edge": "bottom",
+  "margin": "15mm 17mm 25mm",
+  "size": "21mm",
+  "lift": "11mm",
+  "paper": "#fbfdfe",
+  "text": "#ffffff"
+ },
+ "colors": {
+  "light": {
+   "paper": "#f1f7fa",
+   "card": "#ffffff",
+   "ink": "#0b2233",
+   "soft": "#4c6272",
+   "line": "#c9dbe5",
+   "accent": "#b23a12",
+   "code": "#e4eef4",
+   "hl": "#ffdf7a",
+   "on": "#ffffff",
+   "guess": "#7a5300",
+   "guess-t": "#fff0b8",
+   "pic": "#0b5c86",
+   "pic-t": "#d9edf8",
+   "step": "#3e4fa0",
+   "step-t": "#e4e8fa",
+   "do": "#17694f",
+   "do-t": "#d8f1e6",
+   "warn": "#b02a2a",
+   "warn-t": "#fde3e0",
+   "say": "#0c6773",
+   "say-t": "#d5f0f3",
+   "ask": "#5a3f96",
+   "ask-t": "#ebe5f8",
+   "deep": "#4b5a66",
+   "deep-t": "#e3eaef",
+   "good": "#17694f",
+   "good-soft": "#d8f1e6",
+   "bad": "#b02a2a",
+   "bad-soft": "#fde3e0",
+   "k1": "#a3336f",
+   "k2": "#17694f",
+   "k3": "#9a4600",
+   "k4": "#5a6b77",
+   "k5": "#0b5c86"
+  },
+  "dark": {
+   "paper": "#081a27",
+   "card": "#0f2738",
+   "ink": "#e6f1f7",
+   "soft": "#9bb4c3",
+   "line": "#24425a",
+   "accent": "#ff9f75",
+   "code": "#0d2231",
+   "hl": "#5c4a12",
+   "on": "#081a27",
+   "guess": "#f4c653",
+   "guess-t": "#38300f",
+   "pic": "#8bcaf0",
+   "pic-t": "#12354c",
+   "step": "#b4bffb",
+   "step-t": "#262e52",
+   "do": "#83d6b2",
+   "do-t": "#143a2e",
+   "warn": "#ffa39a",
+   "warn-t": "#48232a",
+   "say": "#7fd5e0",
+   "say-t": "#10383f",
+   "ask": "#cbb6f7",
+   "ask-t": "#33294f",
+   "deep": "#b9c8d3",
+   "deep-t": "#243540",
+   "good": "#83d6b2",
+   "good-soft": "#143a2e",
+   "bad": "#ffa39a",
+   "bad-soft": "#48232a",
+   "k1": "#f29bc8",
+   "k2": "#83d6b2",
+   "k3": "#f4b46b",
+   "k4": "#8fa5b3",
+   "k5": "#8bcaf0"
+  }
+ },
+ "phases": [
+  {
+   "name": "On the quay",
+   "line": "Get to know the box, the ship and the crane.",
+   "light": [
+    "#0b5c86",
+    "#d9edf8"
+   ],
+   "dark": [
+    "#8bcaf0",
+    "#12354c"
+   ]
+  },
+  {
+   "name": "Loading",
+   "line": "Your own app goes into the box.",
+   "light": [
+    "#b23a12",
+    "#fde6dc"
+   ],
+   "dark": [
+    "#ff9f75",
+    "#47281b"
+   ]
+  },
+  {
+   "name": "Open sea",
+   "line": "Things break far from land. Learn to fix them there.",
+   "light": [
+    "#123a63",
+    "#dde7f3"
+   ],
+   "dark": [
+    "#a9c6ec",
+    "#1a3350"
+   ]
+  }
+ ]
+}

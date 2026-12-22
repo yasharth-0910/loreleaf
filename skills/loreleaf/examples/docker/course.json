@@ -1,0 +1,25 @@
+{
+ "name": "Docker", "type": "tool",
+ "level": "Writes Python and C++, has used a terminal a lot, new to containers.",
+ "why": "So you can put any of your own projects in a container, and explain what happens when it breaks.",
+ "created": "2026-12-23", "sources": [],
+ "phases": [
+  {"name": "1. The idea", "lessons": [
+   {"id": 1, "title": "Images, containers and layers", "explain": "What an image is, where files go, and why some builds are slow"},
+   {"id": 2, "title": "What a container really is", "explain": "A normal process with walls around it, and how that differs from a virtual machine"}]},
+  {"name": "2. Your own app", "lessons": [
+   {"id": 3, "title": "Writing a Dockerfile", "explain": "Put a small web service of yours in an image, line by line"},
+   {"id": 4, "title": "Ports, volumes and settings", "explain": "Let the outside in, keep data, and pass secrets without baking them in"},
+   {"id": 5, "title": "Several containers together", "explain": "App plus database with Compose"}]},
+  {"name": "3. When it breaks, and doing it well", "lessons": [
+   {"id": 6, "title": "Finding out what went wrong", "explain": "Logs, exit codes, looking inside, the ten usual errors"},
+   {"id": 7, "title": "Small, safe images", "explain": "Multi-stage builds, users, scanning"},
+   {"id": 8, "title": "From Docker to Kubernetes", "explain": "What Docker doesn't do, and who does"}]}],
+ "must_cover": [{"what": "Container or virtual machine?", "lesson": 2}, {"what": "CMD and ENTRYPOINT", "lesson": 3}, {"what": "Bind mount or volume?", "lesson": 4}, {"what": "Why a container stops at once", "lesson": 6}],
+ "coverage": [
+  {"area": "Image layers", "depth": "read", "note": "[Docker docs](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/), Dec 2026"},
+  {"area": "Build cache", "depth": "read", "note": "[Docker docs](https://docs.docker.com/build/cache/), Dec 2026"},
+  {"area": "Volumes", "depth": "read", "note": "[Docker docs](https://docs.docker.com/engine/storage/), Dec 2026"},
+  {"area": "Every command in lesson 1", "depth": "read", "note": "Run on Docker 29.10.1, Linux, with a small home-made base image in place of alpine"},
+  {"area": "Networking, Compose, multi-stage builds", "depth": "not", "note": "Lessons 4, 5 and 7"}]
+}

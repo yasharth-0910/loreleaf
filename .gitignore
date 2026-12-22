@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+.venv/
+# built from the example sources
+skills/loreleaf/examples/*/course.html
+skills/loreleaf/examples/*/*.pdf
+skills/loreleaf/examples/*/scan.json

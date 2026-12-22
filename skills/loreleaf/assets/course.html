@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ course</title>
+<style>
+/*__FONTS__*/
+:root { --paper:#fbf6ec; --card:#fffdf8; --ink:#26221c; --soft:#655c4f; --line:#e4d9c6; --accent:#a8421a; --good:#2c6e3a; --good-soft:#dff2e0; --bad:#b02e2e; --bad-soft:#fde3df; --code:#f4ecdd; --hl:#ffe39a; --on:#fff;
+  --guess:#8a5600; --guess-t:#fff0c4; --pic:#1c5f9e; --pic-t:#e0eefb; --step:#6a3fa0; --step-t:#efe7fb; --do:#2c6e3a; --do-t:#e0f2e1; --warn:#b02e2e; --warn-t:#fde5e1; --say:#0a6666; --say-t:#daf1ef; --ask:#3d47a8; --ask-t:#e7e9fc; --deep:#5f5547; --deep-t:#efe8db;
+  --k1:#8a2f8f; --k2:#2c6e3a; --k3:#9a4a00; --k4:#6a6256; --k5:#1c5f9e;
+  --body:QBody,"Atkinson Hyperlegible",Verdana,sans-serif; --title:QTitle,QBody,sans-serif; --mono:QCode,ui-monospace,Menlo,Consolas,monospace; color-scheme:light; }
+@media (prefers-color-scheme: dark) { :root:not(.light) { --paper:#1a1917; --card:#24221f; --ink:#efe8db; --soft:#b0a594; --line:#3d3933; --accent:#f0996b; --good:#93d09c; --good-soft:#22382a; --bad:#f5a197; --bad-soft:#46262a; --code:#2b2824; --hl:#5c4814; --on:#171512;
+  --guess:#f2c14e; --guess-t:#3a2f14; --pic:#8fc3f5; --pic-t:#1c2f42; --step:#c9a8f5; --step-t:#322644; --do:#93d09c; --do-t:#21362a; --warn:#f5a197; --warn-t:#432528; --say:#7fd3cf; --say-t:#173836; --ask:#b3bbfa; --ask-t:#282c4a; --deep:#c9bda9; --deep-t:#312d27;
+  --k1:#e3a0e8; --k2:#93d09c; --k3:#f0b070; --k4:#a39a8b; --k5:#8fc3f5; color-scheme:dark; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.65 var(--body); }
+button, textarea, input { font:inherit; color:inherit; } button { cursor:pointer; background:none; border:0; padding:0; text-align:inherit; }
+a { color:var(--accent); } :focus-visible { outline:3px solid var(--ask); outline-offset:3px; border-radius:4px; }
+header.top { position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.bar { max-width:1040px; margin:auto; padding:.7rem 1.25rem; display:flex; gap:1.3rem; align-items:baseline; overflow-x:auto; }
+.bar b { font:700 1.15rem var(--title); white-space:nowrap; } .bar a { color:var(--soft); text-decoration:none; white-space:nowrap; font-size:1rem; padding:.2rem 0; border-bottom:3px solid transparent; } .bar a.on { color:var(--ink); border-color:var(--accent); }
+main { max-width:1040px; margin:auto; padding:2.2rem 1.25rem 6rem; } .read { max-width:46rem; }
+h1,h2,h3 { font-family:var(--title); text-wrap:balance; } h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.08; letter-spacing:-.02em; margin:0 0 .6rem; } h2 { font-size:1.65rem; line-height:1.2; margin:2.6rem 0 .5rem; color:var(--p,var(--ink)); } h3 { font-size:1.22rem; line-height:1.3; margin:1.7rem 0 .3rem; }
+p { margin:.7rem 0; } .soft { color:var(--soft); } .small { font-size:.9rem; } li { margin:.3rem 0; } ul,ol { padding-left:1.4rem; } li::marker { color:var(--c,var(--p,var(--accent))); font-weight:700; }
+code { font:.88em var(--mono); background:var(--code); padding:.08em .32em; border-radius:4px; overflow-wrap:anywhere; }
+pre { margin:0; padding:.8rem 0; overflow-x:auto; font:.82rem/1.6 var(--mono); tab-size:2; } pre .ln { display:block; padding:0 1rem; white-space:pre; } pre .ln.hl { background:var(--hl); }
+.t1 { color:var(--k1); font-weight:600; } .t2 { color:var(--k2); } .t3 { color:var(--k3); } .t4 { color:var(--k4); font-style:italic; } .t5 { color:var(--k5); }
+.codebox { background:var(--code); border:1px solid var(--line); border-radius:12px; margin:1.3rem 0; overflow:hidden; } .codebox .src { font:.76rem var(--mono); color:var(--soft); padding:.5rem 1rem; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; margin:1rem 0; font-size:.95rem; line-height:1.5; } th,td { text-align:left; vertical-align:top; padding:.5rem .7rem; border-bottom:1px solid var(--line); } th { background:var(--pt,var(--code)); color:var(--p,var(--ink)); } th:first-child { border-radius:8px 0 0 0; } th:last-child { border-radius:0 8px 0 0; }
+/* every teaching block: a tinted panel with an icon and a plain label */
+.b { background:var(--t); border-radius:14px; padding:1.05rem 1.25rem; margin:1.5rem 0; } .b > :last-child { margin-bottom:0; }
+.hd { display:flex; align-items:center; gap:.6rem; color:var(--c); font:700 1.02rem/1.25 var(--title); margin:0 0 .5rem; } .hd svg { flex:none; width:1.75rem; height:1.75rem; padding:.3rem; border-radius:8px; background:var(--c); color:var(--on); } .hd .n { margin-left:auto; font:600 .85rem var(--body); white-space:nowrap; }
+.guess { --c:var(--guess); --t:var(--guess-t); } .pic { --c:var(--pic); --t:var(--pic-t); } .stepb { --c:var(--step); --t:var(--step-t); } .do { --c:var(--do); --t:var(--do-t); } .warnb { --c:var(--warn); --t:var(--warn-t); } .sayb { --c:var(--say); --t:var(--say-t); } .ask { --c:var(--ask); --t:var(--ask-t); } .deepb { --c:var(--deep); --t:var(--deep-t); } .look { --c:var(--p); --t:var(--card); box-shadow:inset 0 0 0 1.5px var(--line); } .recap { --c:var(--p); --t:var(--pt); }
+.b .codebox { background:var(--card); } .b code { background:color-mix(in srgb,var(--c) 11%,transparent); } .b pre code { background:none; }
+.limit { border-top:1.5px dashed color-mix(in srgb,var(--c) 45%,transparent); margin-top:.8rem; padding-top:.6rem; }
+details[open] > summary .n { display:none; } .deepb summary .hd { margin:0; } summary::-webkit-details-marker { display:none; }
+details:not(.deepb) > summary::-webkit-details-marker { display:inline; }
+.sayb .q { font-size:1.12rem; line-height:1.6; }
+.btn { display:inline-block; background:var(--c,var(--accent)); color:var(--on); border-radius:9px; padding:.5rem 1.05rem; text-decoration:none; margin:.5rem .5rem .2rem 0; font-weight:600; } .btn.alt { background:none; color:var(--c,var(--accent)); box-shadow:inset 0 0 0 1.5px currentColor; } .btn[disabled] { opacity:.4; cursor:default; }
+.opt { display:block; width:100%; border:1.5px solid transparent; border-radius:10px; padding:.6rem .9rem; margin:.5rem 0; background:var(--card); } .opt:not([disabled]):hover { border-color:var(--c); } .opt.right { background:var(--good-soft); border-color:var(--good); } .opt.wrong { background:var(--bad-soft); border-color:var(--bad); }
+.ans { background:var(--card); border-radius:10px; margin-top:.8rem; padding:.3rem 1rem .5rem; } textarea { width:100%; min-height:5rem; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.6rem .8rem; margin:.5rem 0; }
+.term { border-bottom:2px dotted var(--p,var(--accent)); } #pop { position:absolute; z-index:9; max-width:min(22rem,90vw); background:var(--card); border:2px solid var(--ask); border-radius:12px; padding:.8rem 1rem; font-size:.95rem; line-height:1.5; box-shadow:0 10px 30px #0004; }
+.trace { display:grid; gap:1rem; } @media (min-width:760px) { .trace.two { grid-template-columns:1.15fr 1fr; } } .state { background:var(--card); border-radius:10px; } .state td { font:.84rem var(--mono); padding:.35rem .7rem; } .state tr.new td { background:var(--hl); }
+/* drawings */
+.flow { display:flex; flex-wrap:wrap; gap:.7rem 1.7rem; margin:.8rem 0 0; padding:0; list-style:none; counter-reset:f; } .flow li { flex:1 1 9rem; position:relative; background:var(--pt); border-radius:10px; padding:.7rem .85rem; margin:0; font-size:.93rem; line-height:1.45; } .flow li:not(:last-child)::after { content:"→"; position:absolute; right:-1.42rem; top:50%; transform:translateY(-50%); color:var(--p); font-weight:700; } .flow b { display:block; color:var(--p); }
+.layers { display:grid; gap:.35rem; margin-top:.8rem; } .layers div { display:grid; grid-template-columns:minmax(7rem,12rem) 1fr; gap:1rem; padding:.6rem .95rem; border-radius:9px; background:color-mix(in srgb,var(--p) calc(9% + var(--i)*5%),var(--card)); font-size:.95rem; line-height:1.45; } .layers b { color:var(--p); }
+.tl { list-style:none; margin:.8rem 0 0; padding:0; } .tl li { position:relative; padding:0 0 .9rem 1.8rem; margin:0; } .tl li::before { content:""; position:absolute; left:.2rem; top:.45rem; width:.75rem; height:.75rem; border-radius:50%; background:var(--p); } .tl li:not(:last-child)::after { content:""; position:absolute; left:.5rem; top:1.35rem; bottom:-.25rem; width:.15rem; background:var(--line); } .tl .w { color:var(--p); font-weight:700; margin-right:.5rem; }
+.cmp { table-layout:fixed; } .cmp th:nth-child(1),.cmp td:nth-child(1) { width:23%; font-weight:700; background:none; color:var(--soft); } .cmp th:nth-child(2) { background:var(--pic); color:var(--on); } .cmp th:nth-child(3) { background:var(--k3); color:var(--on); border-radius:0 8px 0 0; } .cmp th:nth-child(2) { border-radius:8px 0 0 0; } .cmp td:nth-child(2) { background:var(--pic-t); } .cmp td:nth-child(3) { background:var(--guess-t); }
+.gr { border-collapse:separate; border-spacing:4px; width:auto; margin:.5rem 0 0; } .gr td { font:.86rem var(--mono); text-align:center; vertical-align:middle; min-width:2.5rem; padding:.45rem .6rem; border:0; border-radius:7px; background:var(--pt); } .gr td.h { background:none; color:var(--soft); font-family:var(--body); text-align:left; } .gr td.on { background:var(--p); color:var(--on); font-weight:700; } .gr td.bad { background:var(--warn); color:var(--on); font-weight:700; } .gr td.no { background:none; }
+.tree { list-style:none; margin:.7rem 0 0; padding:0; font-size:.95rem; line-height:1.45; } .tree li { display:grid; grid-template-columns:minmax(9rem,17rem) 1fr; gap:.3rem 1rem; margin:0; padding:.35rem 0; border-bottom:1px solid var(--line); } .tree code { padding-left:calc(var(--d)*1.1rem + .35rem); background:none!important; color:var(--p); font-weight:600; }
+.bars { display:grid; gap:.75rem; margin-top:.8rem; font-size:.95rem; } .bars .top { display:flex; justify-content:space-between; gap:1rem; } .bars .top b:last-child { white-space:nowrap; } .bars .tr { height:.9rem; background:var(--pt); border-radius:4px; margin-top:.2rem; } .bars .tr i { display:block; height:100%; min-width:3px; border-radius:4px; background:var(--p); }
+.pic svg.d, .look svg.d { display:block; width:100%; height:auto; max-height:26rem; margin-top:.6rem; } svg.d text { font-family:var(--body); fill:var(--ink); }
+.lv { display:grid; gap:.6rem; } .lv > div { background:var(--card); border-radius:10px; padding:.55rem .95rem; } .lv p { margin:.25rem 0; } .lv b.k { color:var(--c); }
+.widget { border-radius:10px; background:var(--card); padding:1rem 1.1rem; font-size:1rem; }
+/* lists and lesson openers */
+.row { display:grid; grid-template-columns:2.6rem 1fr auto; gap:.8rem; padding:.8rem 0; border-bottom:1px solid var(--line); align-items:center; color:inherit; text-decoration:none; } a.row:hover strong { color:var(--p,var(--accent)); } .num { display:grid; place-items:center; width:2.3rem; height:2.3rem; border-radius:10px; background:var(--pt); color:var(--p); font:700 1.1rem var(--title); } a.row .num { background:var(--p); color:var(--on); }
+.meter { display:inline-block; width:4.5rem; height:.55rem; background:var(--line); border-radius:9px; overflow:hidden; vertical-align:middle; } .meter i { display:block; height:100%; background:var(--good); }
+.tag { font-size:.85rem; border-radius:99px; padding:.12rem .7rem; background:var(--guess-t); color:var(--guess); white-space:nowrap; } .tag.ok { background:var(--good-soft); color:var(--good); }
+.opener { --on:#ffffff; background:var(--op,var(--p)); color:#ffffff; border-radius:18px; padding:1.5rem 1.6rem 1.4rem; margin:0 0 1.6rem; display:grid; grid-template-columns:auto 1fr; gap:0 1.3rem; align-items:start; } .opener .big { font:800 clamp(3.4rem,10vw,5.6rem)/.85 var(--title); opacity:.92; } .opener h1 { margin:0 0 .4rem; } .opener p { margin:.2rem 0; } .opener a { color:inherit; } .opener .tag { background:#ffffff; color:var(--op,var(--p)); }
+.opener code { background:color-mix(in srgb,currentColor 18%,transparent); }
+.printonly { display:none; }
+/* theme art: the theme draws it, these rules only place it */
+.scene { display:block; margin:0 0 1.6rem; border-radius:14px; overflow:hidden; } .scene svg, .opener .art svg, .cover .art svg { display:block; width:100%; height:100%; } .scene svg { height:auto; }
+[data-lesson][role="link"] { cursor:pointer; } .endmark { display:flex; justify-content:center; margin:2rem 0 .5rem; } .endmark svg { width:3.4rem; height:3.4rem; } .bar .mk svg { width:1.7rem; height:1.7rem; vertical-align:-.45rem; margin-right:.45rem; }
+.opener { position:relative; overflow:hidden; isolation:isolate; } .opener .art { position:absolute; z-index:-1; inset:0 0 0 auto; width:36%; } .opener > div:not(.art) { padding-right:34%; } .case .opener > div:not(.art) { padding-right:0; } .where { font-weight:700; } .story { font-size:1.1rem; line-height:1.6; max-width:42rem; }
+@media (max-width:640px) { body { font-size:17px; } main { padding-top:1.4rem; } .b { padding:.95rem 1rem; } .flow { row-gap:1.7rem; } .flow li { flex-basis:100%; } .flow li:not(:last-child)::after { content:"↓"; right:auto; left:50%; top:auto; bottom:-1.75rem; transform:translateX(-50%); } .layers div, .tree li { grid-template-columns:1fr; gap:.1rem; } .cmp { font-size:.86rem; } .cmp th,.cmp td { padding:.45rem .5rem; overflow-wrap:break-word; } .opener { grid-template-columns:1fr; gap:.6rem; padding-top:9.5rem; } .opener .art { inset:0 0 auto 0; width:100%; height:8.5rem; } .opener > div:not(.art) { padding-right:0; } .case .opener { padding-top:1.4rem; } .look svg.d { min-width:36rem; max-height:none; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } }
+/* PDF */
+body.print { background:none; font-size:12pt; line-height:1.55; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body.print header.top, body.print .noprint { display:none; } body.print .printonly { display:block; } body.print main { max-width:none; padding:0; } body.print .read { max-width:none; }
+body.print h1 { font-size:25pt; } body.print h2 { font-size:17pt; margin-top:1.7rem; } body.print h3 { font-size:13pt; margin-top:1.1rem; } body.print :is(h1,h2,h3,.hd) { break-after:avoid; } body.print p { orphans:3; widows:3; }
+body.print .chapter { break-before:page; } body.print .chapter.flowon { break-before:auto; margin-top:2.4rem; }
+body.print :is(.flow,.layers,.bars,.gr,.opener,.codebox,tr,.guess,.pic,.warnb,.sayb,.recap,.ask,.look,.do,.trace,.tl li,.st) { break-inside:avoid; } body.print .scroll { break-inside:avoid; } body.print .opener { break-after:avoid; } body.print .stepb { box-decoration-break:clone; -webkit-box-decoration-break:clone; } body.print .b { margin:1.05rem 0; padding:.85rem 1.05rem; }
+body.print pre { font-size:8.6pt; padding:.6rem 0; } body.print pre .ln { white-space:pre-wrap; overflow-wrap:anywhere; } body.print .codebox { margin:.8rem 0; } body.print .codebox .src { font-size:8pt; padding:.35rem 1rem; }
+body.print .opener { padding:1.2rem 1.4rem; } body.print .opener .big { font-size:52pt; } body.print .case .opener { background:var(--pt); color:var(--ink); padding:.9rem 1.2rem; grid-template-columns:1fr; } body.print .case .opener h1 { font-size:18pt; color:var(--p); } body.print .case .opener .tag { background:var(--p); color:#fff; } body.print .case .opener a { color:var(--p); }
+.wl { border-bottom:1.2px dotted var(--c); height:1.5rem; } .cards { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin:1rem 0; } body.print .cards .b { margin:0; font-size:11pt; } .cards .act { display:none; } .cards p { margin:.2rem 0; } .toc2 { columns:2; column-gap:10mm; } .toc2 a { line-height:1.3; font-size:11.5pt; }
+.lets { list-style:none; padding:0; margin:.4rem 0 0; } .lets li { background:var(--card); border-radius:8px; padding:.35rem .7rem; margin:.3rem 0; display:flex; gap:.6rem; } .lets b { color:var(--c); }
+.cover { page:cover; position:relative; height:100vh; break-after:page; overflow:hidden; } .cover .art { position:absolute; inset:0; } .cover .ct { position:relative; padding:22mm 20mm; } .cover h1 { font-size:60pt!important; line-height:.98; margin:0; } .cover .sub { font-size:17pt; line-height:1.4; max-width:13cm; margin:.8rem 0 0; } .cover .ft { position:absolute; left:20mm; right:20mm; bottom:13mm; margin:0; font-size:10.5pt; }
+.toc { display:grid; gap:.25rem; } .toc a { color:inherit; text-decoration:none; display:flex; gap:.7rem; padding:.22rem 0; align-items:center; } .toc .num { width:1.7rem; height:1.7rem; font-size:.95rem; background:var(--p); color:#fff; } .toc .off { opacity:.55; } .toc .off .num { background:var(--pt); color:var(--p); } .toc { break-inside:avoid; margin-bottom:.7rem; } .toc h3 { color:var(--p); margin:.2rem 0 0!important; } .toc .line { margin:.1rem 0 .3rem; font-size:10.5pt; line-height:1.4; } .caselist a { border-bottom:1px solid var(--line); padding:.4rem 0; } .caselist .tag { margin-left:auto; font-size:9.5pt; } .contents .story { font-size:12pt; margin:.2rem 0 .4rem; } .contents .legend { font-size:10.5pt; margin:0 0 .8rem; }
+.key { display:grid; grid-template-columns:1fr 1fr; gap:.45rem 1.4rem; margin:.7rem 0; } .key .hd { margin:0; font-size:11.5pt; font-weight:600; }
+.two { columns:2; column-gap:9mm; } .two .it { break-inside:avoid; margin:0 0 .75rem; font-size:10.8pt; line-height:1.45; } .two .it p { margin:.15rem 0; } .two .it b { color:var(--p,var(--ask)); } .two h3 { break-after:avoid; break-inside:avoid; color:var(--p); }
+body.sheet { font-size:9.6pt; line-height:1.42; } body.sheet .two { column-gap:7mm; } body.sheet .two .it { font-size:9.4pt; line-height:1.4; margin-bottom:.5rem; } body.sheet h1 { font-size:22pt; } body.sheet h2 { font-size:12.5pt; margin:.4rem 0 .45rem; padding:.2rem .6rem; border-radius:6px; background:var(--p); color:#fff; break-inside:avoid; }
+@page { size:A4; margin:17mm 17mm 19mm; }
+@page cover { margin:0; }
+/*__THEME__*/
+</style>
+</head>
+<body>
+<header class="top"><nav class="bar" id="nav"></nav></header>
+<main id="main"></main>
+<script>
+const D = /*__DATA__*/null, TH = D.theme, W = Object.assign({ contents: "What's inside", howto: "How to use this", glossary: "Words", answers: "Answers", recap: "What to keep", next: "Next lesson" }, TH.words), PRINT = (location.hash.match(/^#print-(guide|sheet)/) || [])[1];
+if (PRINT) document.documentElement.classList.add("light");
+const $ = (s, e = document) => e.querySelector(s), main = $("#main");
+const KEY = "loreleaf:" + D.course.name;
+const iso = (d = new Date()) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const plus = (day, n) => { const d = new Date(day + "T12:00"); d.setDate(d.getDate() + n); return iso(d); };
+let P = { items: {}, today: {} };
+try { P = Object.assign(P, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {}
+for (const [k, v] of Object.entries(D.progress.items || {})) if (!P.items[k] || (v.last || "") >= (P.items[k].last || "")) P.items[k] = v; // newest wins
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch {} };
+const all = [...D.lessons.map((l) => ({ ...l, kind: "lesson" })), ...D.cases.map((c) => ({ ...c, kind: "case" }))];
+const Q = {};
+all.forEach((x) => x.blocks.forEach((b) => { if (b.id && b.t !== "predict") Q[b.id] = { ...b, from: x.title }; }));
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const inl = (s) => esc(s).split(/(`[^`]+`)/).map((p) => p[0] === "`" && p.length > 2 ? `<code>${p.slice(1, -1)}</code>` : p
+  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*\w])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")).join("");
+function md(t) {
+  return t.split(/\n{2,}/).map((b) => {
+    const L = b.split("\n"); let m;
+    if ((m = b.match(/^(#{2,4}) (.+)/))) return `<h${m[1].length}>${inl(m[2])}</h${m[1].length}>` + (L.length > 1 ? md(L.slice(1).join("\n")) : "");
+    if (/^\|/.test(b) && /^\|[\s:|-]+\|$/.test(L[1] || "")) { const c = (r) => r.replace(/^\||\|$/g, "").split("|").map((x) => inl(x.trim())); return `<div class="scroll"><table><tr>${c(L[0]).map((x) => `<th>${x}</th>`).join("")}</tr>${L.slice(2).map((r) => `<tr>${c(r).map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>`; }
+    const list = (re, tag) => { const i = []; L.forEach((l) => re.test(l) ? i.push(l.replace(re, "")) : i.length && (i[i.length - 1] += " " + l.trim())); return `<${tag}>${i.map((x) => `<li>${inl(x)}</li>`).join("")}</${tag}>`; };
+    if (/^[-*] /.test(b)) return list(/^[-*] /, "ul");
+    if (/^1\. /.test(b)) return list(/^\d+\. /, "ol");
+    const k = L.findIndex((l, i) => i && /^([-*]|1\.) /.test(l));
+    if (k > 0) return md(L.slice(0, k).join("\n")) + md(L.slice(k).join("\n"));
+    return `<p>${inl(L.join(" "))}</p>`;
+  }).join("");
+}
+// Theme pictures. Parts marked data-lesson="3" or data-case="2" (positions in the plan) get classes, so the picture fills in as they learn.
+let artNo = 0;
+const OK = /merged|shipped|done|submitted|released|fixed/i;
+function art(name) {
+  if (!TH.art[name]) return "";
+  const n = ++artNo, x = document.createElement("div");
+  x.innerHTML = TH.art[name].replace(/\bid="([\w-]+)"/g, `id="$1-a${n}"`).replace(/url\(#([\w-]+)\)/g, `url(#$1-a${n})`).replace(/href="#([\w-]+)"/g, `href="#$1-a${n}"`);
+  const label = (e, t) => { const k = document.createElementNS("http://www.w3.org/2000/svg", "title"); k.textContent = t; e.prepend(k); };
+  x.querySelectorAll("[data-lesson]").forEach((e) => {
+    const l = plan[e.dataset.lesson - 1]; if (!l) return e.remove();
+    const w = written(l.id); e.classList.add(w ? "written" : "planned"); if (w && known(w) >= 0.6) e.classList.add("known"); label(e, `${l.id}. ${l.title}`);
+    if (w && !PRINT) { e.setAttribute("role", "link"); e.setAttribute("tabindex", "0"); e.setAttribute("onclick", `location.hash='learn/${w.id}'`); e.setAttribute("onkeydown", `if(event.key==='Enter')location.hash='learn/${w.id}'`); }
+  });
+  x.querySelectorAll("[data-case]").forEach((e) => { const c = D.cases[e.dataset.case - 1]; if (!c) return e.remove(); e.classList.add(OK.test(c.status) ? "done" : "open"); label(e, `${c.title} (${c.status})`); });
+  x.querySelectorAll("[data-phase]").forEach((e) => { const p = D.course.phases[e.dataset.phase - 1]; e.textContent = p ? p.name.replace(/^\d+\. /, "") : ""; });
+  const v = x.querySelector("svg"); if (name === "scene") { v.setAttribute("role", "group"); v.setAttribute("aria-label", TH.legend || TH.motif); } else v.setAttribute("aria-hidden", "true");
+  return x.innerHTML;
+}
+const sceneBox = () => `<div class="scene">${art("scene")}</div>`;
+const el = (html) => { const d = document.createElement("div"); d.innerHTML = html; return d.children.length === 1 ? d.firstElementChild : d; };
+const KW = "if|else|for|while|return|const|auto|static|struct|class|template|typename|void|int|float|double|bool|size_t|uint8_t|int8_t|int32_t|int64_t|constexpr|using|namespace|new|delete|true|false|nullptr|break|continue|switch|case|default|import|from|def|as|in|not|and|or|is|None|True|False|with|try|except|raise|lambda|yield|async|await|let|var|function|export|type|interface|public|private|override|SELECT|FROM|WHERE|JOIN|GROUP|ORDER|BY|FROM|RUN|COPY|CMD|WORKDIR";
+const HI = new RegExp(String.raw`(\/\/.*|(?:^|\s)#(?!include|define|if|endif|else|pragma|undef)\s.*|\/\*.*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(\d[\w.]*)|\b(${KW})\b|\b([A-Za-z_]\w*)(?=\()`, "g");
+const hi = (l) => { let o = "", at = 0; for (const m of l.matchAll(HI)) { const k = [1, 2, 3, 4, 5].find((g) => m[g] !== undefined); o += esc(l.slice(at, m.index)) + `<span class="t${[4, 2, 3, 1, 5][k - 1]}">${esc(m[0])}</span>`; at = m.index + m[0].length; } return o + esc(l.slice(at)); };
+const codeLines = (c, hl = [], lang = "") => `<pre tabindex="0">${c.split("\n").map((l, i) => `<span class="ln${hl.includes(i + 1) ? " hl" : ""}">${(lang === "text" ? esc(l) : hi(l)) || " "}</span>`).join("")}</pre>`;
+const ICON = { guess: '<path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.9v.6M12 18h.01"/>', pic: '<path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01"/>', look: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/>', step: '<path d="M4 19h5v-5h5V9h6"/><path d="m17 6 3 3-3 3"/>', do: '<path d="m4 20 1-4L16 5l3 3L8 19z"/>', warn: '<path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.3h.01"/>', say: '<path d="M4 5h16v11h-8l-5 4v-4H4z"/>', ask: '<path d="M5 6h.01M9 6h11M5 12h.01M9 12h11M5 18h.01M9 18h11"/>', card: '<path d="M4 8h12v11H4zM8 8V5h12v11h-4"/>', recap: '<path d="m4 12.5 5 5L20 6.5"/>', deep: '<path d="M12 4v15M6 13l6 6 6-6"/>', move: '<path d="M8 5v14l11-7z"/>' };
+const hd = (icon, label, n = "") => `<p class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[icon]}</svg><span>${label}</span>${n ? `<span class="n">${n}</span>` : ""}</p>`;
+
+function grade(id, r) {
+  const day = iso(), p = P.items[id] || (P.items[id] = { box: 0, seen: 0, missed: 0 });
+  P.today = Object.fromEntries(Object.entries(P.today).filter(([, v]) => v.day === day));
+  const again = p.last === day && r === "got";
+  if (!again) { p.box = r === "got" ? Math.min(p.box + 1, D.gaps.length - 1) : r === "shaky" ? Math.max(p.box, 1) : 0; p.seen++; if (r === "forgot") p.missed++; p.last = day; p.next = plus(day, Math.max(1, D.gaps[p.box])); }
+  if (!P.today[id] || r !== "got") P.today[id] = { r, day };
+  keep();
+}
+// one question card; after() runs once it has been graded
+function question(b, after) {
+  const [cls, ic, lab] = { quiz: ["ask", "ask", "Question"], open: ["ask", "ask", "Answer in your own words"], card: ["ask", "card", "Recall"], predict: ["guess", "guess", "Guess before you read on"], worked: ["do", "do", "Your turn"] }[b.t];
+  const box = el(`<div class="b ${cls}">${hd(ic, lab, PRINT && b.no ? b.no : "")}${md(b.q)}<div class="act"></div></div>`), act = $(".act", box);
+  if (PRINT) {
+    if (b.t === "quiz") act.innerHTML = `<ul class="lets">${b.opts.map(([, o], i) => `<li><b>${"ABCDEFG"[i]}</b><span>${inl(o)}</span></li>`).join("")}</ul>`;
+    else if (b.t !== "card") act.innerHTML = '<div class="wl"></div><div class="wl"></div>';
+    return box;
+  }
+  const done = (r) => { if (b.t !== "predict") grade(b.id, r); after && after(r); };
+  if (b.t === "quiz") {
+    const order = b.opts.map((o) => [Math.random(), o]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+    order.forEach(([ok, o]) => { const bt = el(`<button class="opt">${inl(o)}</button>`); bt.dataset.ok = ok; bt.onclick = () => { act.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (x.dataset.ok === "true") x.classList.add("right"); }); if (!ok) bt.classList.add("wrong"); act.append(el(`<div class="ans"><strong>${ok ? "Right." : "Not this one."}</strong>${md(b.why)}</div>`)); done(ok ? "got" : "forgot"); }; act.append(bt); });
+    return box;
+  }
+  const ta = b.t === "card" ? null : el(`<textarea aria-label="Your answer" placeholder="Type it out first. Rough is fine."></textarea>`), show = el(`<button class="btn">Show the answer</button>`);
+  if (ta) act.append(ta);
+  act.append(show);
+  show.onclick = () => {
+    show.remove(); act.append(el(`<div class="ans">${md(b.a)}</div>`));
+    if (b.t === "predict") return done();
+    const g = el(`<div><p class="soft small">How did you do?</p></div>`);
+    [["forgot", "Forgot"], ["shaky", "Partly"], ["got", "Got it"]].forEach(([r, l]) => { const x = el(`<button class="btn alt">${l}</button>`); x.onclick = () => { g.innerHTML = `<p class="soft small">Saved: ${l.toLowerCase()}. Next review ${(grade(b.id, r), P.items[b.id].next)}.</p>`; after && after(r); }; g.append(x); });
+    act.append(g);
+  };
+  return box;
+}
+function trace(b) {
+  const stateRows = (s, prev) => s.state.length ? `<table class="state">${s.state.map(([k, v]) => `<tr class="${prev && !prev.state.some(([a, z]) => a === k && z === v) ? "new" : ""}"><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>` : "";
+  if (PRINT) return el(`<div class="b stepb">${hd("step", "Step by step: " + inl(b.title))}${b.code ? `<div class="codebox">${codeLines(b.code)}</div>` : ""}<ol>${b.steps.map((s, i) => `<li class="st"><strong>${inl(s.title)}</strong>${md(s.text)}${stateRows(s, b.steps[i - 1])}</li>`).join("")}</ol></div>`);
+  const box = el(`<div class="b stepb">${hd("step", "Step through it: " + inl(b.title))}<div class="trace ${b.code ? "two" : ""}"><div class="codebox" style="margin:0"></div><div class="now" aria-live="polite"></div></div><button class="btn alt back">Back</button><button class="btn next">Next step</button></div>`);
+  let i = 0; if (!b.code) $(".codebox", box).remove();
+  const draw = () => { const s = b.steps[i]; if (b.code) $(".codebox", box).innerHTML = codeLines(b.code, s.hl); $(".now", box).innerHTML = `<p class="soft small">Step ${i + 1} of ${b.steps.length}</p><strong>${inl(s.title)}</strong>${md(s.text)}${stateRows(s, b.steps[i - 1])}`; $(".back", box).disabled = !i; $(".next", box).disabled = i === b.steps.length - 1; };
+  $(".back", box).onclick = () => { i--; draw(); }; $(".next", box).onclick = () => { i++; draw(); }; draw();
+  return box;
+}
+const look = (b, inner) => el(`<div class="b look">${b.title ? hd("look", inl(b.title)) : ""}${inner}</div>`);
+const DRAW = {
+  flow: (b) => `<ol class="flow">${b.nodes.map(([a, z]) => `<li><b>${inl(a)}</b>${inl(z || "")}</li>`).join("")}</ol>`,
+  layers: (b) => `<div class="layers">${b.rows.map(([, a, z], i) => `<div style="--i:${i}"><b>${inl(a)}</b><span>${inl(z || "")}</span></div>`).join("")}</div>`,
+  timeline: (b) => `<ol class="tl">${b.rows.map(([, w, a, z]) => `<li><span class="w">${inl(w)}</span><strong>${inl(a || "")}</strong>${z ? `<br>${inl(z)}` : ""}</li>`).join("")}</ol>`,
+  compare: (b) => `<div class="scroll"><table class="cmp"><tr><th></th>${b.rows[0].slice(1).map((x) => `<th>${inl(x)}</th>`).join("")}</tr>${b.rows.slice(1).map((r) => `<tr>${r.slice(1).map((x) => `<td>${inl(x)}</td>`).join("")}</tr>`).join("")}</table></div>`,
+  // a leading * marks a cell, ! marks it wrong, # makes it a label, - leaves a hole
+  grid: (b) => `<div class="scroll"><table class="gr">${b.rows.map((r) => `<tr>${r.slice(1).map((x) => { const k = x === "-" ? "no" : { "*": "on", "!": "bad", "#": "h" }[x[0]]; return `<td class="${k || ""}">${x === "-" ? "" : inl(k ? x.slice(1).trim() : x)}</td>`; }).join("")}</tr>`).join("")}</table></div>`,
+  tree: (b) => `<ul class="tree">${b.rows.map(([d, a, z]) => `<li><code style="--d:${d / 2}">${esc(a)}</code><span>${inl(z || "")}</span></li>`).join("")}</ul>`,
+  bars: (b) => { const top = Math.max(...b.rows.map((r) => Math.abs(r[1]))) || 1; return `<div class="bars">${b.rows.map(([l, v, shown, note]) => `<div><div class="top"><b>${inl(l)}</b><b>${esc(shown)}</b></div><div class="tr"><i style="width:${Math.abs(v) / top * 100}%"></i></div>${note ? `<span class="soft small">${inl(note)}</span>` : ""}</div>`).join("")}</div>`; },
+  svg: (b) => `<div class="scroll">${b.html.replace("<svg", '<svg class="d" role="img"')}</div>`,
+};
+function block(b) {
+  if (DRAW[b.t]) return look(b, DRAW[b.t](b));
+  switch (b.t) {
+    case "md": return el(`<div>${md(b.text)}</div>`);
+    case "code": return el(`<div class="codebox">${b.src || b.example ? `<div class="src">${b.src ? esc(b.src.replace(/:(\d+)-\1(?!\d)/, ":$1")) : "Made-up example, not project code"}</div>` : ""}${codeLines(b.code, [], b.lang)}</div>`);
+    case "trace": return trace(b);
+    case "picture": return el(`<div class="b pic">${hd("pic", inl(b.title))}${md(b.like)}<div class="limit"><strong>Where this picture stops working.</strong> ${inl(b.breaks.replace(/\n/g, " "))}</div></div>`);
+    case "levels": return el(`<div class="b pic">${hd("pic", inl(b.title || "The same idea, three ways"))}<div class="lv">${b.rows.map(([k, t]) => `<div><b class="k">${{ Simple: "To a ten-year-old", Student: "To a classmate", Engineer: "In an interview" }[k]}</b>${md(t)}</div>`).join("")}</div></div>`);
+    case "worked": { const x = el(`<div><div class="b do">${hd("do", "Worked example")}${md(b.ex)}<div class="ans">${md(b.steps)}</div></div></div>`); x.append(question(b)); return x; }
+    case "say": return el(`<div class="b sayb">${hd("say", inl(b.title))}<div class="q">${md(b.text)}</div></div>`);
+    case "warn": return el(`<div class="b warnb">${hd("warn", inl(b.title))}${md(b.text)}</div>`);
+    case "recap": return el(`<div class="b recap">${hd("recap", b.title === "What to keep" ? esc(W.recap) : inl(b.title))}${md(b.text)}</div>`);
+    case "deeper": return PRINT ? el(`<div class="b deepb">${hd("deep", "Going deeper: " + inl(b.title))}${md(b.text)}</div>`) : el(`<details class="b deepb"><summary style="cursor:pointer;list-style:none">${hd("deep", "Going deeper: " + inl(b.title), "Open")}</summary>${md(b.text)}</details>`);
+    case "try": return el(`<div class="b do">${hd("do", "Try it yourself")}${md(b.do)}${b.run ? `<div class="codebox">${codeLines(b.run)}</div>` : ""}<details ${PRINT ? "open" : ""}><summary><strong>What you should see</strong></summary>${md(b.expect)}${b.why ? md(b.why) : ""}</details></div>`);
+    case "widget": {
+      if (PRINT) return el(`<p class="soft small">There is something to play with here in the web version: ${inl(b.title)}.</p>`);
+      // drawn in a shadow root so its styles stay inside; its script finds its own parts through `root`
+      const x = el(`<div class="b stepb">${hd("move", inl(b.title))}<div class="widget"></div></div>`), root = $(".widget", x).attachShadow({ mode: "open" });
+      root.innerHTML = b.html;
+      root.querySelectorAll("script").forEach((o) => { const n = (window.__roots ||= []).push(root) - 1, t = document.createElement("script"); t.textContent = `(function(root){${o.textContent}\n})(window.__roots[${n}])`; o.remove(); queueMicrotask(() => root.append(t)); });
+      return x;
+    }
+    default: return question(b);
+  }
+}
+// underline the first use of each known word and explain it on tap
+function linkTerms(root, only) {
+  const terms = D.glossary.flatMap((g) => [g.term, ...g.also].map((t) => [t, g])).sort((a, b) => b[0].length - a[0].length), used = new Set();
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement.closest("pre,code,a,button,h1,h2,h3,textarea,.hd,.term,.opt,svg,.gr,.opener") ? 2 : 1 }), nodes = [];
+  while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach((n0) => { let n = n0; for (let guard = 0; guard < 6; guard++) {
+    let hit = null;
+    for (const [t, g] of terms) { if (used.has(g.term)) continue; const m = n.data.match(new RegExp(`(^|[^\\w-])(${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\w-])`, t === t.toUpperCase() ? "" : "i")); if (m && (!hit || m.index < hit.i)) hit = { i: m.index + m[1].length, len: m[2].length, g }; }
+    if (!hit) break;
+    used.add(hit.g.term); const mid = n.splitText(hit.i), rest = mid.splitText(hit.len), b = el(`<button class="term"></button>`); b.textContent = mid.data; b.onclick = (e) => pop(e, hit.g); mid.replaceWith(b); n = rest;
+  } });
+}
+function pop(e, g) { $("#pop")?.remove(); const r = e.currentTarget.getBoundingClientRect(), p = el(`<div id="pop" role="dialog"><strong>${esc(g.term)}</strong>${md(g.means)}${g.here ? `<p class="soft small">Here: ${inl(g.here)}</p>` : ""}</div>`); document.body.append(p); p.style.top = scrollY + r.bottom + 8 + "px"; p.style.left = Math.max(8, Math.min(r.left, innerWidth - p.offsetWidth - 8)) + "px"; e.stopPropagation(); }
+document.addEventListener("click", (e) => { if (!e.target.closest("#pop")) $("#pop")?.remove(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#pop")?.remove(); });
+
+const qs = (x) => x.blocks.filter((b) => b.id && b.t !== "predict"), known = (x) => { const q = qs(x); return q.length ? q.filter((b) => (P.items[b.id]?.box || 0) >= 2).length / q.length : 0; };
+const meter = (x) => `<span class="meter" role="img" aria-label="${Math.round(known(x) * 100)}% remembered"><i style="width:${known(x) * 100}%"></i></span>`;
+const dueIds = () => Object.keys(P.items).filter((i) => Q[i] && P.items[i].next <= iso()).sort((a, b) => P.items[a].box - P.items[b].box);
+const tried = (x) => qs(x).some((b) => P.items[b.id]);
+
+function session(ids, title) {
+  let i = 0; const tally = { got: 0, shaky: 0, forgot: 0 };
+  const step = () => {
+    main.replaceChildren(); const w = el(`<div class="read"><h1>${esc(title)}</h1><p class="soft">${i < ids.length ? `${i + 1} of ${ids.length}. From: ${esc(Q[ids[i]].from)}` : ""}</p></div>`); main.append(w);
+    if (i >= ids.length) { w.append(el(`<div><p>${tally.got} right, ${tally.shaky} partly, ${tally.forgot} missed. Missed ones come back tomorrow.</p><a class="btn" href="#today">Done</a></div>`)); w.append(copyBox()); return; }
+    w.append(question(Q[ids[i]], (r) => { tally[r]++; const n = el(`<button class="btn">Next</button>`); n.onclick = () => { i++; step(); }; w.append(n); n.focus({ preventScroll: true }); }));
+    scrollTo(0, 0);
+  }; step();
+}
+function copyBox() {
+  const rows = Object.entries(P.today).filter(([, v]) => v.day === iso());
+  if (!rows.length) return el("<div></div>");
+  const x = el(`<div class="b deepb">${hd("say", "Tell your agent how you did")}<p>Paste this in your next session so it knows what to go over again.</p><button class="btn">Copy today's ${rows.length} answers</button></div>`);
+  $("button", x).onclick = (e) => { const t = `loreleaf results: ${D.course.name}, ${iso()}\n` + rows.map(([k, v]) => `${k} ${v.r}`).join("\n"); const ok = () => (e.target.textContent = "Copied"), slow = () => { const a = el("<textarea readonly></textarea>"); a.value = t; x.append(a); a.select(); }; navigator.clipboard ? navigator.clipboard.writeText(t).then(ok, slow) : slow(); };
+  return x;
+}
+const plan = D.course.phases.flatMap((p) => p.lessons.map((l) => ({ ...l, phase: p.name }))), written = (id) => D.lessons.find((l) => l.id === String(id));
+const phaseOf = (x) => x.kind === 'case' || !x.goal ? 0 : Math.max(0, D.course.phases.findIndex((p) => p.lessons.some((l) => String(l.id) === x.id)));
+const V = {
+  today() {
+    const due = dueIds(), next = plan.map((l) => written(l.id)).find((l) => l && !tried(l)), weak = Object.entries(P.items).filter(([k, v]) => Q[k] && v.missed && v.box < 3).sort((a, b) => b[1].missed - a[1].missed).slice(0, 5);
+    const w = el(`<div>${sceneBox()}</div>`), more = el(`<div class="read"><h1>${due.length ? `${due.length} to review today` : next ? "Nothing due. Start the next lesson." : "All caught up"}</h1><p class="soft">${esc(D.course.why || "")}</p></div>`);
+    if (due.length) { const b = el(`<button class="btn">Start review</button>`); b.onclick = () => session(due, "Review"); more.append(b); }
+    if (next) more.append(el(`<div class="b recap ph${phaseOf(next)}">${hd("move", esc(W.next))}<h3 style="margin-top:0">${esc(next.title)}</h3><p>${inl(next.goal)}</p><a class="btn${due.length ? " alt" : ""}" href="#learn/${next.id}">Open lesson ${esc(next.id)}</a></div>`));
+    if (weak.length) more.append(el(`<div><h2>Weak spots</h2><ul>${weak.map(([k]) => `<li>${inl(Q[k].q)}</li>`).join("")}</ul></div>`));
+    more.append(copyBox()); w.append(more); return w;
+  },
+  learn(id) {
+    if (id && written(id)) return page(written(id), "learn");
+    return el(`<div>${sceneBox()}<h1>${esc(W.contents)}</h1><p class="story">${inl(TH.story)}</p>${TH.legend ? `<p class="soft">${inl(TH.legend)}</p>` : ""}${D.course.phases.map((p, i) => `<section class="ph${i}"><h2>${esc(p.name)}</h2><p class="soft">${inl(TH.phases[i].line)}</p>${p.lessons.map((l) => { const x = written(l.id), body = `<span class="num">${esc(l.id)}</span><span><strong>${esc(l.title)}</strong><br><span class="soft small">${inl(l.explain || "")}</span></span>${x ? meter(x) : '<span class="soft small">planned</span>'}`; return x ? `<a class="row" href="#learn/${l.id}">${body}</a>` : `<div class="row">${body}</div>`; }).join("")}</section>`).join("")}</div>`);
+  },
+  cases(id) {
+    const c = D.cases.find((x) => x.id === decodeURIComponent(id || "")); if (c) return page(c, "cases");
+    return el(`<div><h1>${esc(D.course.case_name || "Case studies")}</h1><p class="soft">One page per thing you did, told the way you'd explain it to someone.</p>${D.cases.map((c) => `<a class="row" style="grid-template-columns:1fr auto" href="#cases/${encodeURIComponent(c.id)}"><span><strong>${esc(c.title)}</strong><br><span class="soft small">${inl(c.one_line)}</span></span><span class="tag ${OK.test(c.status) ? "ok" : ""}">${esc(c.status)}</span></a>`).join("")}</div>`);
+  },
+  words() {
+    const w = el(`<div class="read"><h1>Every word, in plain language</h1><input type="search" aria-label="Search words" placeholder="Search ${D.glossary.length} words" style="width:100%;padding:.6rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--card)"><div class="l"></div></div>`), draw = (s = "") => { $(".l", w).innerHTML = D.glossary.filter((g) => [g.term, ...g.also, g.means].join(" ").toLowerCase().includes(s.toLowerCase())).map((g) => `<h3>${esc(g.term)}${g.also.length ? ` <span class="soft small">also ${esc(g.also.join(", "))}</span>` : ""}</h3>${md(g.means)}${g.here ? `<p class="soft">Here: ${inl(g.here)}</p>` : ""}`).join("") || "<p>No match.</p>"; };
+    $("input", w).oninput = (e) => draw(e.target.value); draw(); return w;
+  },
+  sources() {
+    const d = { read: "Read closely", skimmed: "Skimmed", not: "Not covered yet" };
+    return el(`<div class="read"><h1>What this course is built from</h1><p class="soft">Built ${D.built}. Anything not listed here hasn't been checked.</p><div class="scroll"><table><tr><th>Part</th><th>How far</th><th>Notes</th></tr>${D.course.coverage.map((c) => `<tr><td>${inl(c.area)}</td><td>${d[c.depth] || esc(c.depth)}</td><td>${inl(c.note || "")}</td></tr>`).join("")}</table></div></div>`);
+  },
+};
+function page(x, tab) {
+  const isCase = !x.goal, n = plan.findIndex((l) => String(l.id) === x.id), next = plan.slice(n + 1).map((l) => written(l.id)).find(Boolean);
+  const w = el(`<article class="read ph${phaseOf(x)} ${isCase ? "case" : ""}" id="p-${esc(x.id)}"><p class="soft small noprint"><a href="#${tab}">${isCase ? "All cases" : "All lessons"}</a></p><div class="opener">${isCase ? "" : `<div class="art">${art(`phase-${phaseOf(x) + 1}`)}</div><span class="big">${esc(x.id)}</span>`}<div><h1>${esc(x.title)}</h1><p>${inl(x.goal || x.one_line)}</p><p class="small">${isCase ? `<span class="tag">${esc(x.status)}, as of ${esc(x.as_of)}</span> ${x.url ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">Open the original</a>` : ""}` : `<span class="where">${esc(TH.phases[phaseOf(x)].name)}.</span> ${inl(TH.phases[phaseOf(x)].line)} About ${esc(x.minutes)} minutes.`}</p></div></div></article>`);
+  let cards = null;
+  x.blocks.forEach((b) => { const e = block(b); if (PRINT && b.t === "card") { if (!cards) w.append((cards = el('<div class="cards"></div>'))); cards.append(e); } else { cards = null; w.append(e); } });
+  if (!isCase) w.append(el(`<div class="endmark" aria-hidden="true">${art("mark")}</div>`));
+  if (PRINT) return w;
+  linkTerms(w); w.append(copyBox());
+  if (!isCase && next) w.append(el(`<a class="btn" href="#learn/${next.id}">Next: ${esc(next.title)}</a>`));
+  return w;
+}
+
+function route() {
+  const [v, id] = (location.hash.slice(1) || "today").split("/"), name = V[v] ? v : "today";
+  $("#nav").innerHTML = `<b><span class="mk" aria-hidden="true">${art("mark")}</span>${esc(D.course.name)}</b>` + [["today", "Today"], ["learn", "Lessons"], ...(D.cases.length ? [["cases", D.course.case_name || "Case studies"]] : []), ["words", W.glossary], ["sources", "Sources"]].map(([k, l]) => `<a href="#${k}" ${k === name ? 'class="on" aria-current="page"' : ""}>${esc(l)}</a>`).join("");
+  $("#pop")?.remove(); main.replaceChildren(V[name](id)); scrollTo(0, 0);
+}
+const allCases = D.course.case_name || "Case studies";
+// the theme can draw along one edge of every page (left, right, top or bottom), with a different drawing per phase
+const pageCss = (rule, title, ph = -1) => {
+  const pg = TH.page || {}, e = TH.art[`edge-${ph + 1}`] || TH.art.edge || TH.art["edge-1"], uri = e && `url("data:image/svg+xml,${encodeURIComponent(e.includes("xmlns=") ? e : e.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"'))}")`;
+  const f = `font:600 10pt QBody,sans-serif;color:${pg.text || "#4a4a4a"};${pg.lift ? `padding-top:${pg.lift};` : ""}`, mm = (v, d) => parseFloat(v ?? d), z = mm(pg.size, 20), m = mm(pg.inset, 0);
+  const [mt, mr = mt, mb = mt, ml = mr] = (pg.margin || "17mm 17mm 19mm").split(/\s+/).map(parseFloat); // a page background is placed from the text area, so step back over the margins
+  const spot = { left: [m, 0, z, 297], right: [210 - z - m, 0, z, 297], top: [0, m, 210, z], bottom: [0, 297 - z - m, 210, z] }[pg.edge], at = spot && `${spot[0] - ml}mm ${spot[1] - mt}mm/${spot[2]}mm ${spot[3]}mm`;
+  return `@page ${rule} { size:A4; margin:${pg.margin || "17mm 17mm 19mm"}; background:${uri && at ? `${uri} ${at} no-repeat, ` : ""}${pg.paper || "#ffffff"}; @bottom-left { content:${JSON.stringify(title)}; ${f} } @bottom-right { content:counter(page); ${f} } }`;
+};
+if (PRINT === "guide") {
+  document.body.classList.add("print");
+  const run = document.createElement("style"), css = [], q = (t) => JSON.stringify(t); // each chapter is a named page, so its title can run along the bottom
+  const named = (id, title, ph) => css.push(`.pg-${id}{page:pg-${id}} ${pageCss(`pg-${id}`, title, ph)}`);
+  all.forEach((x) => { const n = x.id.replace(/\W/g, "_"); let i = 0; x.blocks.forEach((b) => { if (b.id) b.no = `${x.kind === "case" ? "Case " + (D.cases.findIndex((c) => c.id === x.id) + 1) : x.id}.${++i}`; }); if (x.kind === "lesson") named(n, `${x.id}. ${x.title}`, phaseOf(x)); });
+  [["front", D.course.name], ["cases", allCases], ["words", W.glossary], ["answers", W.answers], ["cover2", W.howto]].forEach(([a, b]) => named(a, b));
+  run.textContent = css.join("\n"); document.head.append(run);
+  const vis = all.reduce((n, x) => n + x.blocks.filter((b) => DRAW[b.t] || b.t === "trace").length, 0), qn = all.reduce((n, x) => n + x.blocks.filter((b) => b.id).length, 0);
+  main.append(el(`<section class="cover"><div class="art">${art("cover")}</div><div class="ct"><h1>${esc(D.course.name)}</h1><p class="sub">${esc(D.course.why || "")}</p></div><p class="ft">${D.lessons.length} of ${plan.length} lessons written${D.cases.length ? `, ${D.cases.length} case ${D.cases.length === 1 ? "page" : "pages"}` : ""}, ${D.glossary.length} words, ${vis} drawings, ${qn} questions. Built ${D.built}.</p></section>`));
+  main.append(el(`<section class="pg-front contents"><h1>${esc(W.contents)}</h1>${sceneBox()}<p class="story">${inl(TH.story)}</p>${TH.legend ? `<p class="legend">${inl(TH.legend)}</p>` : ""}<div class="toc2">${D.course.phases.map((p, i) => `<div class="toc ph${i}"><h3>${esc(p.name)}</h3><p class="line">${inl(TH.phases[i].line)}</p>${p.lessons.map((l) => `<a class="${written(l.id) ? "" : "off"}" ${written(l.id) ? `href="#p-${esc(l.id)}"` : ""}><span class="num">${esc(l.id)}</span><span>${esc(l.title)}</span></a>`).join("")}</div>`).join("")}${D.cases.length && D.cases.length < 7 ? `<div class="toc ph0"><h3>${esc(allCases)}</h3>${D.cases.map((c, i) => `<a href="#p-${esc(c.id)}"><span class="num">${i + 1}</span><span>${esc(c.title)}</span></a>`).join("")}</div>` : ""}</div></section>`));
+  if (D.cases.length > 6) main.append(el(`<section class="chapter pg-front contents ph0"><h1>${esc(allCases)}</h1><div class="toc caselist">${D.cases.map((c, i) => `<a href="#p-${esc(c.id)}"><span class="num">${i + 1}</span><span>${esc(c.title)}</span><span class="tag ${OK.test(c.status) ? "ok" : ""}">${esc(c.status)}</span></a>`).join("")}</div></section>`));
+  const keys = [["guess", "guess", "Guess first. A wrong guess still helps you learn"], ["pic", "pic", "An everyday picture of the idea"], ["look ph0", "look", "Something to look at"], ["stepb", "step", "Go through it one step at a time"], ["do", "do", "You do it, with a worked example"], ["warnb", "warn", "Easy to get wrong"], ["ask", "ask", "Questions. Answers are at the back"], ["sayb", "say", "How to say it out loud"], ["recap ph0", "recap", W.recap], ["deepb", "deep", "Extra depth. Skip it the first time"]];
+  main.append(el(`<section class="chapter pg-cover2"><h1>${esc(W.howto)}</h1><ol><li>Do one lesson at a time. Cover the text under each yellow box and guess before reading on.</li><li>Answer each question on paper or out loud, then check the back. The number beside a question is its number in the answers.</li><li>Use the web version for review. It remembers what you missed and brings it back on the right day.</li></ol><h2>What the colours mean</h2><div class="key">${keys.map(([c, i, t]) => `<div class="${c}" style="box-shadow:none">${hd(i, t)}</div>`).join("")}</div></section>`));
+  all.forEach((x) => { const s = page(x, x.kind); s.classList.add("chapter", x.kind === "case" ? "pg-cases" : `pg-${x.id.replace(/\W/g, "_")}`); if (x.kind === "case" && x !== all[D.lessons.length]) s.classList.add("flowon"); main.append(s); });
+  main.append(el(`<section class="chapter pg-words ph0"><h1>${esc(W.glossary)}</h1><div class="two">${D.glossary.map((g) => `<div class="it"><b>${esc(g.term)}</b><p>${inl(g.means)}</p>${g.here ? `<p class="soft">Here: ${inl(g.here)}</p>` : ""}</div>`).join("")}</div></section>`));
+  main.append(el(`<section class="chapter pg-answers"><h1>${esc(W.answers)}</h1><div class="two">${all.filter((x) => x.blocks.some((b) => b.id)).map((x) => `<div class="ph${phaseOf(x)}"><h3>${esc(x.title)}</h3>${x.blocks.filter((b) => b.id).map((b) => `<div class="it"><b>${b.no}</b> <strong>${inl(b.q.split("\n\n")[0])}</strong>${b.t === "quiz" ? `<p><strong>${"ABCDEFG"[b.opts.findIndex((o) => o[0])]}.</strong> ${inl(b.opts.find((o) => o[0])[1])}</p>${md(b.why)}` : md(b.a)}</div>`).join("")}</div>`).join("")}</div></section>`));
+} else if (PRINT === "sheet") {
+  document.body.classList.add("print", "sheet");
+  const sty = document.createElement("style"); sty.textContent = pageCss("", `${D.course.name} cheat sheet`); document.head.append(sty);
+  const recaps = D.lessons.map((l) => [l, l.blocks.filter((b) => b.t === "recap")]).filter(([, r]) => r.length);
+  main.append(el(`<div><div class="banner">${sceneBox()}<h1>${esc(D.course.name)} cheat sheet</h1></div><div class="two">${recaps.map(([l, r]) => `<div class="ph${phaseOf(l)}"><h2>${esc(l.id)}. ${esc(l.title)}</h2>${r.map((b) => `<div class="it">${md(b.text)}</div>`).join("")}</div>`).join("")}${D.cases.length ? `<div class="ph0"><h2>${esc(allCases)}</h2>${D.cases.map((c) => `<div class="it"><b>${esc(c.title)}</b> (${esc(c.status)}). ${inl(c.one_line)}</div>`).join("")}</div>` : ""}<div class="ph0"><h2>Recall</h2>${Object.values(Q).filter((q) => q.t === "card").map((q) => `<div class="it"><b>${inl(q.q)}</b> ${inl(q.a)}</div>`).join("")}</div><div class="ph0"><h2>${esc(W.glossary)}</h2>${D.glossary.map((g) => `<div class="it"><b>${esc(g.term)}.</b> ${inl(g.means)}</div>`).join("")}</div></div></div>`));
+} else { addEventListener("hashchange", route); route(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* containers */
+.bx.p1 { fill:#0e6fa3; } .bx.p2 { fill:#c2451a; } .bx.p3 { fill:#1c7a5e; } .plate { fill:#ffffff; } [data-lesson] .no { fill:#0b2233; font-family:QTitle; }
+.planned .bx { fill:#ffffff; fill-opacity:.42; stroke:#4f8aa5; stroke-width:2.4; stroke-dasharray:9 7; } .planned .rib { stroke-opacity:.09; } .planned .cast { fill-opacity:.2; } .planned .plate { fill:none; } .planned .no { fill:#3f7690; } .known .plate { fill:#ffd44f; }
+.scene { border-radius:0; } h1,h2 { letter-spacing:0; font-weight:400; } h3 { font-family:QBody; } .hd { font-family:QBody; font-weight:800; }
+/* every box is steel: square corners and a corrugated top rail */
+.b { border-radius:2px; padding-top:1.7rem; background:repeating-linear-gradient(90deg,var(--c) 0 8px,color-mix(in srgb,var(--c) 68%,#001522) 8px 11px) 0 0/100% 10px no-repeat,var(--t); } .hd svg, .opt, .ans, .lv > div, .codebox, .btn, .flow li, .lets li, .num, .layers div, .state, .bars .tr, .bars .tr i, .gr td, .tag, body.sheet h2 { border-radius:2px; }
+.opener .art svg { overflow:visible; } .opener { border-radius:2px; background:repeating-linear-gradient(90deg,#00000000 0 26px,#00000026 26px 31px),var(--op); border:solid color-mix(in srgb,var(--op) 62%,#001522); border-width:7px 9px; } .opener > div:not(.art) { padding-right:40%; } .opener .big { font-weight:400; justify-self:start; align-self:start; background:#ffffff; color:#0b2233; padding:.12em .18em .16em; line-height:.8; } .opener h1 { font-weight:400; }
+/* contents as a cargo list */
+.print .contents .toc a { border-bottom:1.5px solid var(--line); padding:.38rem 0; } .print .toc h3 { font-family:QTitle; font-weight:400; font-size:15pt; }
+.cover .ct { padding-top:177mm!important; padding-left:52mm!important; } .cover h1 { color:#ffffff; font-size:66pt!important; font-weight:400; } .cover .sub { color:#eaf6fb; position:absolute; top:249mm; left:20mm; max-width:15cm!important; margin:0!important; font-size:16pt!important; } .cover .ft { color:#a9d3e4; }
+@media (max-width:640px) { .opener > div:not(.art) { padding-right:0; } .scene { overflow-x:auto; } .scene svg { width:62rem; margin-left:-14rem; } }

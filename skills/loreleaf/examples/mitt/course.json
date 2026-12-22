@@ -1,0 +1,22 @@
+{
+ "name": "mitt", "type": "oss", "case_name": "From the history",
+ "level": "Writes some JavaScript. New to events and TypeScript generics.",
+ "why": "So you can read a famous library from the first line to the last, and build your own.",
+ "created": "2026-12-23", "sources": ["~/code/mitt"],
+ "phases": [
+  {"name": "1. On the line", "lessons": [
+   {"id": 1, "title": "Why events exist", "explain": "What on, emit and off do, and what problem they solve"},
+   {"id": 2, "title": "The whole library, line by line", "explain": "Every line that runs, including the two that look strange"}]},
+  {"name": "2. Behind the panel", "lessons": [
+   {"id": 3, "title": "Types that catch a wrong name", "explain": "How generics tie each event to its data"},
+   {"id": 4, "title": "What it leaves out, and why", "explain": "once, async, errors, and the price of being tiny"}]},
+  {"name": "3. Your own exchange", "lessons": [
+   {"id": 5, "title": "Build it, break it, fix it", "explain": "Write your own emitter with tests, before looking anything up"}]}],
+ "must_cover": [{"what": "The mapped type behind Emitter<Events>", "lesson": 3}, {"what": "Memory leaks from handlers nobody removes", "lesson": 4}, {"what": "Node's EventEmitter compared", "lesson": 4}, {"what": "Testing order and removal", "lesson": 5}],
+ "coverage": [
+  {"area": "`src/index.ts`, all 123 lines", "depth": "read", "note": "At commit 6b41670 of [developit/mitt](https://github.com/developit/mitt), version 3.0.1"},
+  {"area": "`test/index_test.ts`", "depth": "skimmed", "note": "The parts about adding and removing handlers"},
+  {"area": "Git history of `src`", "depth": "read", "note": "From 2017 to 2023"},
+  {"area": "The published package", "depth": "read", "note": "mitt 3.0.1 from npm, run on Node 22"},
+  {"area": "`test/test-types-compilation.ts`", "depth": "not", "note": "Lesson 3"}]
+}
