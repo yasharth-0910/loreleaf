@@ -1,6 +1,6 @@
 {
   "name": "loreleaf",
-  "description": "Learn anything, or finally understand the project you built with AI. Turns a repo, topic or PDF into an illustrated course with its own story and look: lessons, quizzes, spaced reviews, a PDF guide and a cheat sheet. Runs on your machine, no telemetry.",
+  "description": "Learn anything, or finally understand the project you built with AI. Turns a repo, topic or PDF into an illustrated course with its own story and look: lessons, quizzes, spaced reviews, a PDF guide and a cheat sheet. No account, no telemetry.",
   "owner": {
     "name": "Yasharth Singh",
     "url": "https://github.com/yasharth-0910"
@@ -17,7 +17,7 @@
       "homepage": "https://github.com/yasharth-0910/loreleaf",
       "repository": "https://github.com/yasharth-0910/loreleaf",
       "license": "MIT",
-      "description": "Learn anything, or finally understand the project you built with AI. Turns a repo, topic or PDF into an illustrated course with its own story and look: lessons, quizzes, spaced reviews, a PDF guide and a cheat sheet. Runs on your machine, no telemetry."
+      "description": "Learn anything, or finally understand the project you built with AI. Turns a repo, topic or PDF into an illustrated course with its own story and look: lessons, quizzes, spaced reviews, a PDF guide and a cheat sheet. No account, no telemetry."
     }
   ]
 }

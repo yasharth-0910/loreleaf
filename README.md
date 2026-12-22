@@ -47,7 +47,7 @@ The first request makes a plan, a theme and the first few lessons. That's a lot 
 
 | | |
 |---|---|
-| **An interactive page** | Guess first, step through what happens, solve, answer, tap any word for its meaning. One HTML file that works offline and on a phone |
+| **An interactive page** | Guess first, step through what happens, solve, answer, tap any word for its meaning. One HTML file that works on a phone too |
 | **A PDF guide** | For reading away from the screen, with space to write and answers at the back |
 | **A cheat sheet** | For the night before |
 | **Reviews that come back** | What you missed returns tomorrow. What you know returns later and later |
@@ -66,7 +66,8 @@ They all live in `~/loreleaf/<name>/` as plain text files you can read and edit.
 
 ## Your data
 
-- Loreleaf has no servers, no account and no telemetry. The pages load nothing from the internet. Links only open when you click them.
+- Loreleaf has no servers, no account and no telemetry.
+- To teach you something new, your agent looks it up on the web: official docs, papers, the project's own site. The course has a Sources page that lists what it used.
 - Your agent reads your files to teach you, so they go to whichever AI model it already uses, like everything else you do with it.
 - It skips `.env` files, keys, and folders named `private` or `secrets`. It never commits, pushes or posts.
 - Courses are kept outside your repos, so your notes can't end up in a commit.

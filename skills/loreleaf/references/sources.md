@@ -25,6 +25,8 @@ For a tool, topic, paper or exam, look in this order:
 4. **Running it.** The best source for how something behaves. Paste real output and say what it ran on.
 5. **Their own projects**, for examples. Docker is easier on an app they wrote than on a made-up one.
 
+Look things up on the web while you do this, don't teach a new topic from memory alone. If this session can't reach the web, say so, ask for the docs or a PDF, and mark what you couldn't check in `coverage`.
+
 Put the links in the `coverage` notes, so the Sources page shows where everything came from. If two sources disagree, say so and prefer the official one.
 
 ## Chat and Claude Code see different things

@@ -1,6 +1,6 @@
 {
   "name": "loreleaf",
-  "description": "Learn anything, or finally understand the project you built with AI. Turns a repo, topic or PDF into an illustrated course with its own story and look: lessons, quizzes, spaced reviews, a PDF guide and a cheat sheet. Runs on your machine, no telemetry.",
+  "description": "Learn anything, or finally understand the project you built with AI. Turns a repo, topic or PDF into an illustrated course with its own story and look: lessons, quizzes, spaced reviews, a PDF guide and a cheat sheet. No account, no telemetry.",
   "version": "0.1.0",
   "author": {
     "name": "Yasharth Singh",
@@ -24,7 +24,7 @@
   "interface": {
     "displayName": "loreleaf",
     "shortDescription": "Every subject deserves its own book.",
-    "longDescription": "Learn anything, or finally understand the project you built with AI. Turns a repo, topic or PDF into an illustrated course with its own story and look: lessons, quizzes, spaced reviews, a PDF guide and a cheat sheet. Runs on your machine, no telemetry.",
+    "longDescription": "Learn anything, or finally understand the project you built with AI. Turns a repo, topic or PDF into an illustrated course with its own story and look: lessons, quizzes, spaced reviews, a PDF guide and a cheat sheet. No account, no telemetry.",
     "developerName": "Yasharth Singh",
     "category": "Education",
     "capabilities": [
